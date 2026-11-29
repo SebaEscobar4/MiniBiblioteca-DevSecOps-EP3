@@ -119,13 +119,13 @@ Políticas de la auditoría, mapeadas a normas:
 
 El reporte (Markdown + JSON) queda en el Summary del run y en el artifact `reporte-cumplimiento`.
 
-**Branch protection:** se aplica una vez con un token de administración:
+**Branch protection (aplicada en `main`):** se configuró con
 
 ```bash
 GITHUB_TOKEN=<token> bash scripts/configurar-branch-protection.sh
 ```
 
-Exige Pull Request para `main`, que los 6 checks del pipeline estén en verde, conversaciones resueltas, y prohíbe force push y borrar la rama (también para administradores).
+Exige Pull Request para `main`, que los 6 checks del pipeline estén en verde y con la rama al día, conversaciones resueltas, y prohíbe force push y borrar la rama (también para administradores). Se probó: un `git push` directo a `main` es rechazado por GitHub (`GH006: Protected branch update failed`) y este mismo cambio entró por Pull Request.
 
 ---
 
