@@ -18,7 +18,7 @@
 # ============================================================
 set -euo pipefail
 
-REPO="${REPO:-SebaEscobar4/MiniBiblioteca-DevSecOps}"
+REPO="${REPO:-SebaEscobar4/MiniBiblioteca-DevSecOps-EP3}"
 RAMA="${RAMA:-main}"
 : "${GITHUB_TOKEN:?Define GITHUB_TOKEN con un token de administración del repo}"
 

@@ -133,7 +133,7 @@ Exige Pull Request para `main`, que los 6 checks del pipeline estén en verde, c
 
 ```text
 0. Auditoría ─┐
-1. Snyk → 2. JUnit/JaCoCo → 3. SonarQube ─┴→ 4. Docker + Trivy + smoke → 6. Kubernetes + observabilidad → 5. Deploy EC2 (solo main)
+1. Snyk → 2. JUnit/JaCoCo → 3. SonarQube ─┴→ 4. Docker + Trivy + smoke → 6. Kubernetes + observabilidad → 5. Deploy EC2 (solo main y con la variable DEPLOY_EC2=true)
 ```
 
 | Etapa | Decisión técnica que permite tomar |
