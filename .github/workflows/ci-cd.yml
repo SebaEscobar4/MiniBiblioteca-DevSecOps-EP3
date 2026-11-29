@@ -683,7 +683,10 @@ jobs:
   deploy:
     name: 5. Deploy AWS EC2
     needs: [docker, kubernetes]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # El deploy real a EC2 se activa con la variable DEPLOY_EC2=true y los
+    # secretos AWS_HOST, AWS_USER y AWS_SSH_KEY. Sin ella el job queda en
+    # "skipped" (el Learner Lab no está siempre encendido).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_EC2 == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # GitHub registra cada despliegue en Settings > Environments y en la
