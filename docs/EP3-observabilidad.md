@@ -169,11 +169,11 @@ Cada rama `demo/*` introduce una falla a propósito. El push dispara el pipeline
 
 | Rama | Falla introducida | Dónde se detuvo | Jobs omitidos | Ejecución |
 |---|---|---|---|---|
-| `demo/falla-seguridad` | `log4j-core 2.14.1` (Log4Shell, CVE-2021-44228) | **Job 1 · Snyk**, paso "Aplicar Security Gate" | 2, 3, 4, 5, 6 | [run 46181749045](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps/actions/runs/46181749045) |
-| `demo/falla-calidad` | Bug en `contarDisponibles` (cuenta los no disponibles) | **Job 2 · JUnit**, la prueba `contarDisponibles_deberiaContarSoloDisponibles` falla | 3, 4, 5, 6 | [run 46181760560](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps/actions/runs/46181760560) |
-| `demo/falla-cumplimiento` | Backend en Kubernetes con `runAsUser: 0` y `privileged: true` | **Job 0 · Trivy config** (la auditoría propia también lo detecta: K8S-01, 02 y 03) | 4, 5, 6 | [run 46181772775](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps/actions/runs/46181772775) |
+| `demo/falla-seguridad` | `log4j-core 2.14.1` (Log4Shell, CVE-2021-44228) | **Job 1 · Snyk**, paso "Aplicar Security Gate" | 2, 3, 4, 5, 6 | [run 46207429863](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps-EP3/actions/runs/46207429863) |
+| `demo/falla-calidad` | Bug en `contarDisponibles` (cuenta los no disponibles) | **Job 2 · JUnit**, la prueba `contarDisponibles_deberiaContarSoloDisponibles` falla | 3, 4, 5, 6 | [run 46207429931](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps-EP3/actions/runs/46207429931) |
+| `demo/falla-cumplimiento` | Backend en Kubernetes con `runAsUser: 0` y `privileged: true` | **Job 0 · Trivy config** (la auditoría propia también lo detecta: K8S-01, 02 y 03) | 4, 5, 6 | [run 46207429888](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps-EP3/actions/runs/46207429888) |
 
-En los tres casos no se construyeron imágenes ni se desplegó nada: `needs` deja los jobs siguientes en *skipped*. En `main`, además, el job de alerta abriría un Issue automáticamente. La versión válida ([run 46181046358](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps/actions/runs/46181046358)) pasa todos los jobs.
+En los tres casos no se construyeron imágenes ni se desplegó nada: `needs` deja los jobs siguientes en *skipped*. En `main`, además, el job de alerta abriría un Issue automáticamente. La versión válida ([runs de main](https://github.com/SebaEscobar4/MiniBiblioteca-DevSecOps-EP3/actions?query=branch%3Amain)) pasa todos los jobs.
 
 ---
 
