@@ -319,6 +319,10 @@ jobs:
           SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
         run: |
           set -o pipefail
+          # Un salto de línea o espacio pegado junto al token rompe la cabecera
+          # HTTP ("invalid header value"); se limpia antes de usarlo.
+          SONAR_TOKEN=$(printf '%s' "$SONAR_TOKEN" | tr -d '[:space:]')
+          export SONAR_TOKEN
           mvn -B \
             org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar \
             -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
